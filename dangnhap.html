@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Đăng nhập – PHƯƠNG THƯ BEAUTY</title>
+
+<style>
+:root{
+  --pink-50:#fff0f5;
+  --pink-100:#f8bbd0;
+  --pink-500:#e91e63;
+  --pink-700:#880e4f;
+  --shadow: 0 8px 22px rgba(233,30,99,.18);
+  --radius: 16px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: var(--pink-50);
+  color:#333;
+}
+
+/* TOP BAR */
+.top-bar{
+  background: var(--pink-100);
+  text-align:center;
+  padding:14px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.top-bar h1{
+  margin:0;
+  color: var(--pink-700);
+  font-size: clamp(22px, 3.2vw, 34px);
+}
+
+/* HEADER */
+header{
+  background: var(--pink-500);
+  padding: 14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  position: sticky;
+  top: 60px;
+  z-index: 15;
+}
+#openBtn{
+  background: rgba(255,255,255,.2);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.35);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+}
+.nav-inline{
+  display:flex;
+  gap:10px;
+  margin-left:auto;
+}
+.nav-inline a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.25);
+}
+.nav-inline a.active{ background: rgba(255,255,255,.18); }
+
+/* SIDE MENU */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.25);
+  opacity:0;
+  pointer-events:none;
+  transition:.2s;
+  z-index:40;
+}
+.overlay.show{
+  opacity:1;
+  pointer-events:auto;
+}
+#sideMenu{
+  position:fixed;
+  top:0;
+  left:-240px;
+  width:240px;
+  height:100%;
+  background:linear-gradient(180deg,#ff5efe,#ff85c2);
+  padding-top:70px;
+  transition:.25s;
+  z-index:50;
+}
+#sideMenu.open{ left:0; }
+#sideMenu a{
+  display:block;
+  padding:12px 16px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+}
+#sideMenu a.active{ background:rgba(255,255,255,.18); }
+
+/* LOGIN */
+.main{
+  min-height: calc(100vh - 180px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 16px;
+}
+.login-box{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+.login-box h2{
+  margin:0 0 6px;
+  color:var(--pink-500);
+  text-align:center;
+}
+.login-box p{
+  margin:0 0 18px;
+  text-align:center;
+  color:#666;
+  font-size:14px;
+}
+
+.form-group{
+  margin-bottom:14px;
+}
+.form-group label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:700;
+  font-size:14px;
+}
+.form-group input{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  outline:none;
+}
+.form-group input:focus{
+  border-color:var(--pink-500);
+}
+
+.btn{
+  width:100%;
+  padding:12px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  font-weight:900;
+  background:var(--pink-500);
+  color:#fff;
+  margin-top:6px;
+}
+.btn:hover{ filter:brightness(.95); }
+
+.extra{
+  display:flex;
+  justify-content:space-between;
+  margin-top:12px;
+  font-size:13px;
+}
+.extra a{
+  color:var(--pink-700);
+  text-decoration:none;
+  font-weight:700;
+}
+
+footer{
+  background:var(--pink-100);
+  color:var(--pink-700);
+  text-align:center;
+  padding:14px 10px;
+}
+
+@media (max-width:900px){
+  .nav-inline{ display:none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  <h1>💗 PHƯƠNG THƯ BEAUTY 💗</h1>
+</div>
+
+<header>
+  <button id="openBtn">☰ Menu</button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<nav id="sideMenu">
+  <a href="trangchu.html">Trang chủ</a>
+  <a href="gioithieu.html">Giới thiệu</a>
+  <a href="dangnhap.html" class="active">Đăng nhập</a>
+  <a href="lienhe.html">Liên hệ</a>
+</nav>
+
+<main class="main">
+  <div class="login-box">
+    <h2>Đăng nhập</h2>
+    <p>Vui lòng đăng nhập để tiếp tục mua sắm</p>
+
+    <div class="form-group">
+      <label>Email / Số điện thoại</label>
+      <input type="text" placeholder="Nhập email hoặc số điện thoại">
+    </div>
+
+    <div class="form-group">
+      <label>Mật khẩu</label>
+      <input type="password" placeholder="Nhập mật khẩu">
+    </div>
+
+    <button class="btn">Đăng nhập</button>
+
+    <div class="extra">
+      <a href="quenmatkhau.html">Quên mật khẩu?</a>
+      <a href="dangky.html">Đăng ký</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2025 Pink Beauty Shop – Mỹ phẩm chính hãng
+</footer>
+
+<script>
+const openBtn = document.getElementById("openBtn");
+const sideMenu = document.getElementById("sideMenu");
+const overlay = document.getElementById("overlay");
+
+function toggleMenu(force){
+  const open = typeof force === "boolean"
+    ? force
+    : !sideMenu.classList.contains("open");
+  sideMenu.classList.toggle("open", open);
+  overlay.classList.toggle("show", open);
+}
+
+openBtn.onclick = () => toggleMenu();
+overlay.onclick = () => toggleMenu(false);
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape") toggleMenu(false);
+});
+</script>
+
+</body>
+</html>

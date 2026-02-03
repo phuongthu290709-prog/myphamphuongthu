@@ -1,0 +1,578 @@
+    <!DOCTYPE html>
+    <html lang="vi">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PHƯƠNG THƯ BEAUTY</title>
+
+    <style>
+        :root{
+        --pink-50:#fff0f5;
+        --pink-100:#f8bbd0;
+        --pink-500:#e91e63;
+        --pink-700:#880e4f;
+        --card-shadow: 0 6px 18px rgba(233,30,99,.18);
+        --radius: 14px;
+        }
+
+        *{ box-sizing:border-box; }
+        body{
+        margin:0;
+        font-family: Arial, sans-serif;
+        background: var(--pink-50);
+        color:#333;
+        }
+
+        /* TOP SHOP NAME */
+        .top-bar{
+        background: var(--pink-100);
+        text-align:center;
+        padding:14px 10px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        }
+        .top-bar h1{
+        margin:0;
+        color: var(--pink-700);
+        font-size: clamp(22px, 3.2vw, 34px);
+        letter-spacing: 1px;
+        }
+
+        /* HEADER */
+        header{
+        background: var(--pink-500);
+        padding: 14px 16px;
+        display:flex;
+        align-items:center;
+        gap: 12px;
+        position: sticky;
+        top: 60px;
+        z-index: 15;
+        }
+
+        .search{
+        flex: 1;
+        display:flex;
+        justify-content:center;
+        }
+        header input{
+        width: min(520px, 100%);
+        padding: 11px 14px;
+        border:none;
+        border-radius: 999px;
+        outline: none;
+        }
+
+        /* MENU */
+        #openBtn{
+        background: rgba(255,255,255,.2);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,.35);
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 700;
+        }
+
+        .overlay{
+        position: fixed;
+        inset:0;
+        background: rgba(0,0,0,.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+        z-index: 40;
+        }
+        .overlay.show{
+        opacity: 1;
+        pointer-events: auto;
+        }
+
+        #sideMenu{
+        position: fixed;
+        top: 0;
+        left: -240px;
+        width: 240px;
+        height: 100%;
+        background: linear-gradient(180deg, #ff5efe, #ff85c2);
+        padding-top: 70px;
+        transition: left .25s ease;
+        z-index: 50;
+        box-shadow: 10px 0 30px rgba(0,0,0,.18);
+        }
+        #sideMenu.open{ left: 0; }
+        #sideMenu a{
+        display:block;
+        padding: 12px 16px;
+        color: #fff;
+        text-decoration:none;
+        font-weight: 700;
+        }
+        #sideMenu a:hover{ background: rgba(255,255,255,.18); }
+
+        /* CONTENT LAYOUT */
+        .container{
+        display:grid;
+        grid-template-columns: 1fr 360px;
+        gap: 20px;
+        padding: 22px 16px 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        }
+
+        /* PRODUCT GRID */
+        .products{
+        display:grid;
+        grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+        gap: 18px;
+        }
+        .product{
+        background:#fff;
+        border-radius: var(--radius);
+        padding: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform .18s ease, box-shadow .18s ease;
+        display:flex;
+        flex-direction:column;
+        gap: 8px;
+        }
+        .product:hover{
+        transform: translateY(-4px);
+        box-shadow: 0 10px 26px rgba(233,30,99,.22);
+        }
+        .product img{
+        width:100%;
+        height: 180px;
+        object-fit:cover;
+        border-radius: 12px;
+        background: #f7f7f7;
+        }
+        .product h3{
+        font-size: 16px;
+        margin: 4px 0 0;
+        color:#222;
+        }
+        .price{
+        color: var(--pink-500);
+        font-weight: 800;
+        margin: 0;
+        }
+        .product button{
+        margin-top:auto;
+        width:100%;
+        padding: 10px 12px;
+        background: var(--pink-500);
+        color:#fff;
+        border:none;
+        cursor:pointer;
+        border-radius: 999px;
+        font-weight: 800;
+        }
+        .product button:hover{ filter: brightness(.95); }
+
+        /* CART */
+        .cart{
+        background:#fff;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        padding: 16px;
+        height: fit-content;
+        position: sticky;
+        top: 140px;
+        }
+        .cart h2{
+        margin: 0 0 12px;
+        color: var(--pink-500);
+        }
+
+        .cart-empty{
+        color:#777;
+        font-style: italic;
+        margin: 6px 0 0;
+        }
+
+        .cart-list{
+        list-style:none;
+        padding:0;
+        margin: 0;
+        display:flex;
+        flex-direction:column;
+        gap: 10px;
+        }
+        .cart-item{
+        display:grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        padding: 10px;
+        border-radius: 12px;
+        background: #fff6fb;
+        border: 1px solid rgba(233,30,99,.12);
+        }
+        .cart-item .name{
+        font-weight: 700;
+        color:#222;
+        }
+        .cart-item .sub{
+        font-size: 13px;
+        color:#666;
+        margin-top: 2px;
+        }
+
+        .qty{
+        display:flex;
+        align-items:center;
+        gap: 6px;
+        justify-content:flex-end;
+        flex-wrap: wrap;
+        }
+        .qty button{
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid rgba(0,0,0,.08);
+        background:#fff;
+        cursor:pointer;
+        font-weight: 900;
+        }
+        .qty .count{
+        min-width: 28px;
+        text-align:center;
+        font-weight: 800;
+        }
+        .qty .remove{
+        border: none;
+        background: transparent;
+        color: var(--pink-700);
+        cursor: pointer;
+        font-weight: 900;
+        padding: 0 6px;
+        }
+
+        .cart-total{
+        margin-top: 14px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding-top: 12px;
+        border-top: 1px dashed rgba(233,30,99,.35);
+        font-weight: 900;
+        }
+
+        .cart-actions{
+        margin-top: 12px;
+        display:flex;
+        gap: 10px;
+        }
+        .cart-actions button{
+        flex:1;
+        padding: 10px 12px;
+        border-radius: 999px;
+        border: none;
+        cursor:pointer;
+        font-weight: 900;
+        }
+        .btn-clear{
+        background:#ffe1ef;
+        color: var(--pink-700);
+        }
+        .btn-checkout{
+        background: var(--pink-500);
+        color:#fff;
+        }
+
+        footer{
+        background: var(--pink-100);
+        color: var(--pink-700);
+        text-align:center;
+        padding: 14px 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 980px){
+        .container{ grid-template-columns: 1fr; }
+        .cart{ position: static; }
+        header{ top: 52px; }
+        }
+    </style>
+    </head>
+
+    <body>
+    <div class="top-bar">
+        <h1><br>
+💗 PHƯƠNG THƯ BEAUTY 💗</h1>
+    </div>
+
+    <header>
+        <button id="openBtn" type="button">☰ Menu</button>
+
+        <div class="search">
+        <input id="searchInput" type="text" placeholder="Tìm mỹ phẩm bạn cần..." />
+        </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <nav id="sideMenu" aria-label="menu">
+        <a href="trangchu.html">Trang chủ</a>
+        <a href="gioithieu.html">Giới thiệu</a>
+        <a href="dangnhap.html">Đăng nhập</a>
+        <a href="lienhe.html">Liên hệ</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="products" id="productGrid">
+			
+		  <div class="product" data-name="Son môi lì">
+            <img src="image/Cach-Phan-Biet-Cac-Loai-Son-Moi-Pho-Bien-Hien-Nay-1.png" alt="Son môi lì">
+            <h3>Son môi lì</h3>
+            <p class="price" data-price="299000">299.000đ</p>
+            <button type="button" data-add="Son môi lì" data-price="299000">Thêm vào giỏ</button>
+        </div>
+			
+			<div class="product" data-name="Son môi lì">
+            <img src="image/xit-khoa-lop-trang-diem-so-natural-giu-nen-lau-troi-75ml-4.jpg">
+            <h3>Xịt khóa nền</h3>
+            <p class="price" data-price="299000">499.000đ</p>
+            <button type="button" data-add="Son môi lì" data-price="299000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Son môi lì">
+            <img src="image/chuot-mi-dior-mascara-diorshow-24h-wear-lash-volume-and-definition-mau-den-6711b952453ff-18102024082642.webp">
+            <h3>Chuốt mi</h3>
+            <p class="price" data-price="299000">699.000đ</p>
+            <button type="button" data-add="Son môi lì" data-price="299000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Kem dưỡng da">
+            <img src="image/Artboard_1_copy_184x-100_sp2x.webp" alt="Kem dưỡng da">
+            <h3>Kem dưỡng da</h3>
+            <p class="price" data-price="399000">399.000đ</p>
+            <button type="button" data-add="Kem dưỡng da" data-price="399000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Son dưỡng">
+            <img src="image/son-duong-dior-addict-lip-glow-oil-1016.png" alt="Son dưỡng">
+            <h3>Son dưỡng</h3>
+            <p class="price" data-price="330000">330.000đ</p>
+            <button type="button" data-add="Son dưỡng" data-price="330000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Son thỏi">
+            <img src="image/cn-11134207-820l4-mhbilkuwtpu71c.webp" alt="Son thỏi">
+            <h3>Son thỏi</h3>
+            <p class="price" data-price="220000">220.000đ</p>
+            <button type="button" data-add="Son thỏi" data-price="220000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Phấn phủ">
+            <img src="image/nh-chup-man-hinh-2024-07-10-161642.png" alt="Phấn phủ">
+            <h3>Phấn phủ</h3>
+            <p class="price" data-price="299000">299.000đ</p>
+            <button type="button" data-add="Phấn phủ" data-price="299000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Kem nền">
+            <img src="image/tte_poreless_spf22_110_porcelain_50005b193ba54d85a6e3bae6b7021573_grande.jpg" alt="Kem nền">
+            <h3>Kem nền</h3>
+            <p class="price" data-price="250000">250.000đ</p>
+            <button type="button" data-add="Kem nền" data-price="250000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Bút kẻ mắt">
+            <img src="image/21.webp" alt="Bút kẻ mắt">
+            <h3>Bút kẻ mắt</h3>
+            <p class="price" data-price="189000">189.000đ</p>
+            <button type="button" data-add="Bút kẻ mắt" data-price="189000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Combo cọ">
+            <img src="image/face-and-eye-travel-brush-set-intro.webp" alt="Combo cọ">
+            <h3>Combo cọ</h3>
+            <p class="price" data-price="120000">120.000đ</p>
+            <button type="button" data-add="Combo cọ" data-price="120000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Phấn mắt">
+            <img src="image/vn-11134207-7ra0g-m6n3wnmixx7c17.jpg">
+            <h3>Phấn mắt</h3>
+            <p class="price" data-price="260000">2.399.000đ</p>
+            <button type="button" data-add="Phấn mắt" data-price="260000">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-name="Che khuyết điểm">
+            <img src="image/039124243147.jpg" alt="Che khuyết điểm">
+            <h3>Che khuyết điểm</h3>
+            <p class="price" data-price="210000">210.000đ</p>
+            <button type="button" data-add="Che khuyết điểm" data-price="210000">Thêm vào giỏ</button>
+        </div>
+
+        </section>
+
+        <aside class="cart">
+        <h2>🛒 Giỏ hàng</h2>
+        <p id="cartEmpty" class="cart-empty">Chưa có sản phẩm nào.</p>
+
+        <ul class="cart-list" id="cartList"></ul>
+
+        <div class="cart-total">
+            <span>Tổng tiền</span>
+            <span id="total">0đ</span>
+        </div>
+			
+			
+
+        <div class="cart-actions">
+            <button class="btn-clear" id="btnClear" type="button">Xóa giỏ</button>
+            <button class="btn-checkout" id="btnCheckout" type="button">Thanh toán</button>
+        </div>
+        </aside>
+    </main>
+
+    <footer>
+        © 2025 Pink Beauty Shop – Mỹ phẩm chính hãng
+    </footer>
+
+    <script>
+        const money = (n) => (n || 0).toLocaleString("vi-VN") + "đ";
+
+        const openBtn = document.getElementById("openBtn");
+        const sideMenu = document.getElementById("sideMenu");
+        const overlay = document.getElementById("overlay");
+
+        function toggleMenu(force){
+        const willOpen = typeof force === "boolean" ? force : !sideMenu.classList.contains("open");
+        sideMenu.classList.toggle("open", willOpen);
+        overlay.classList.toggle("show", willOpen);
+        }
+        openBtn.addEventListener("click", () => toggleMenu());
+        overlay.addEventListener("click", () => toggleMenu(false));
+        document.addEventListener("keydown", (e) => {
+        if(e.key === "Escape") toggleMenu(false);
+        });
+
+        // cart = { "Son môi lì": { price: 299000, qty: 2 }, ... }
+        const cart = {};
+        const cartList = document.getElementById("cartList");
+        const totalEl = document.getElementById("total");
+        const cartEmpty = document.getElementById("cartEmpty");
+
+        function calcTotal(){
+        let total = 0;
+        for (const key in cart){
+            total += cart[key].price * cart[key].qty;
+        }
+        return total;
+        }
+
+        function renderCart(){
+        cartList.innerHTML = "";
+        const keys = Object.keys(cart);
+
+        cartEmpty.style.display = keys.length ? "none" : "block";
+
+        keys.forEach((name) => {
+            const { price, qty } = cart[name];
+
+            const li = document.createElement("li");
+            li.className = "cart-item";
+
+            const left = document.createElement("div");
+            left.innerHTML = `
+            <div class="name">${name}</div>
+            <div class="sub">${money(price)} / sp</div>
+            `;
+
+            const right = document.createElement("div");
+            right.className = "qty";
+            right.innerHTML = `
+            <button type="button" data-action="dec" data-name="${name}">-</button>
+            <span class="count">${qty}</span>
+            <button type="button" data-action="inc" data-name="${name}">+</button>
+            <button type="button" class="remove" data-action="remove" data-name="${name}">Xóa</button>
+            `;
+
+            li.appendChild(left);
+            li.appendChild(right);
+            cartList.appendChild(li);
+        });
+
+        totalEl.textContent = money(calcTotal());
+        }
+
+        function addToCart(name, price){
+        if(!cart[name]) cart[name] = { price, qty: 0 };
+        cart[name].qty += 1;
+        renderCart();
+        }
+
+        function inc(name){
+        cart[name].qty += 1;
+        renderCart();
+        }
+
+        function dec(name){
+        cart[name].qty -= 1;
+        if(cart[name].qty <= 0) delete cart[name];
+        renderCart();
+        }
+
+        function removeItem(name){
+        delete cart[name];
+        renderCart();
+        }
+
+        cartList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if(!btn) return;
+
+        const action = btn.dataset.action;
+        const name = btn.dataset.name;
+        if(!action || !name) return;
+
+        if(action === "inc") inc(name);
+        if(action === "dec") dec(name);
+        if(action === "remove") removeItem(name);
+        });
+
+        document.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-add]");
+        if(!btn) return;
+
+        const name = btn.dataset.add;
+        const price = Number(btn.dataset.price || 0);
+        addToCart(name, price);
+        });
+
+        document.getElementById("btnClear").addEventListener("click", () => {
+        for (const k in cart) delete cart[k];
+        renderCart();
+        });
+
+        document.getElementById("btnCheckout").addEventListener("click", () => {
+        const total = calcTotal();
+        if(total <= 0){
+            alert("Giỏ hàng đang trống.");
+            return;
+        }
+        alert("Tổng thanh toán: " + money(total) + "\nCảm ơn bạn đã mua hàng!");
+        });
+
+        const searchInput = document.getElementById("searchInput");
+        const grid = document.getElementById("productGrid");
+
+        searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const items = grid.querySelectorAll(".product");
+
+        items.forEach((card) => {
+            const name = (card.dataset.name || "").toLowerCase();
+            card.style.display = name.includes(q) ? "" : "none";
+        });
+        });
+
+        renderCart();
+    </script>
+    </body>
+    </html>

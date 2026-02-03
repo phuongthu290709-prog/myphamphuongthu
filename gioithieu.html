@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giới thiệu - PHƯƠNG THƯ BEAUTY</title>
+
+  <style>
+    :root{
+      --pink-50:#fff0f5;
+      --pink-100:#f8bbd0;
+      --pink-500:#e91e63;
+      --pink-700:#880e4f;
+      --shadow: 0 8px 22px rgba(233,30,99,.18);
+      --radius: 16px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: var(--pink-50);
+      color:#2b2b2b;
+    }
+
+    /* TOP BAR */
+    .top-bar{
+      background: var(--pink-100);
+      text-align:center;
+      padding:14px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .top-bar h1{
+      margin:0;
+      color: var(--pink-700);
+      font-size: clamp(22px, 3.2vw, 34px);
+      letter-spacing: 1px;
+    }
+
+    /* HEADER */
+    header{
+      background: var(--pink-500);
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      position: sticky;
+      top: 60px;
+      z-index: 15;
+    }
+    #openBtn{
+      background: rgba(255,255,255,.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.35);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .nav-inline{
+      display:flex;
+      gap:10px;
+      margin-left:auto;
+    }
+    .nav-inline a{
+      color:#fff;
+      text-decoration:none;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .nav-inline a:hover{ background: rgba(255,255,255,.14); }
+    .nav-inline a.active{ background: rgba(255,255,255,.18); }
+
+    /* SIDE MENU */
+    .overlay{
+      position: fixed;
+      inset:0;
+      background: rgba(0,0,0,.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+      z-index: 40;
+    }
+    .overlay.show{
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #sideMenu{
+      position: fixed;
+      top: 0;
+      left: -240px;
+      width: 240px;
+      height: 100%;
+      background: linear-gradient(180deg, #ff5efe, #ff85c2);
+      padding-top: 70px;
+      transition: left .25s ease;
+      z-index: 50;
+      box-shadow: 10px 0 30px rgba(0,0,0,.18);
+    }
+    #sideMenu.open{ left: 0; }
+    #sideMenu a{
+      display:block;
+      padding: 12px 16px;
+      color: #fff;
+      text-decoration:none;
+      font-weight: 700;
+    }
+    #sideMenu a:hover{ background: rgba(255,255,255,.18); }
+    #sideMenu a.active{ background: rgba(255,255,255,.18); }
+
+    /* LAYOUT */
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 16px 34px;
+      display:flex;
+      flex-direction:column;
+      gap: 18px;
+    }
+
+    /* HERO */
+    .hero{
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.55), transparent 55%),
+                  linear-gradient(135deg, #ffb3d6, #ffd4ea, #fff0f5);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      padding: 22px;
+    }
+    .hero h2{
+      margin: 0 0 10px;
+      color: var(--pink-700);
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.2;
+    }
+    .hero p{
+      margin: 0 0 14px;
+      color:#4b4b4b;
+      line-height: 1.6;
+    }
+    .hero .badges{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge{
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(233,30,99,.15);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--pink-700);
+      font-size: 13px;
+    }
+    .hero-card{
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(233,30,99,.12);
+      border-radius: var(--radius);
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .hero-card .line{
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .hero-card .key{
+      color:#666;
+      font-weight:700;
+    }
+    .hero-card .val{
+      font-weight:900;
+      color:#222;
+      text-align:right;
+    }
+    .cta{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn-primary{
+      background: var(--pink-500);
+      color:#fff;
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.7);
+      color: var(--pink-700);
+      border: 1px solid rgba(233,30,99,.18);
+    }
+    .btn:hover{ filter: brightness(.97); }
+
+    /* SECTIONS */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card{
+      background:#fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      border: 1px solid rgba(233,30,99,.10);
+    }
+    .card h3{
+      margin: 0 0 8px;
+      color: var(--pink-500);
+      font-size: 18px;
+    }
+    .card p{
+      margin: 0;
+      color:#555;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* COMMITMENTS */
+    .list{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color:#555;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .list li{ margin: 6px 0; }
+
+    /* TIMELINE */
+    .timeline{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .step{
+      background:#fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      border: 1px solid rgba(233,30,99,.10);
+    }
+    .step .title{
+      font-weight: 900;
+      color:#222;
+      margin-bottom: 6px;
+    }
+    .step .desc{
+      color:#555;
+      line-height: 1.6;
+      font-size: 14px;
+      margin:0;
+    }
+
+    footer{
+      background: var(--pink-100);
+      color: var(--pink-700);
+      text-align:center;
+      padding: 14px 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 920px){
+      .hero{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr; }
+      .timeline{ grid-template-columns: 1fr; }
+      .nav-inline{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <h1>💗 PHƯƠNG THƯ BEAUTY 💗</h1>
+  </div>
+
+  <header>
+    <button id="openBtn" type="button">☰ Menu</button>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+
+  <nav id="sideMenu" aria-label="menu">
+    <a href="trangchu.html">Trang chủ</a>
+    <a href="gioithieu.html" class="active">Giới thiệu</a>
+    <a href="dangnhap.html">Đăng nhập</a>
+    <a href="lienhe.html">Liên hệ</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>Vẻ đẹp của bạn – Sự tận tâm của chúng tôi</h2>
+        <p>
+          PHƯƠNG THƯ BEAUTY là nơi bạn có thể tìm thấy các sản phẩm chăm sóc da, trang điểm
+          và phụ kiện làm đẹp với tiêu chí: dễ chọn – dễ dùng – phù hợp nhiều nhu cầu.
+          Chúng tôi ưu tiên trải nghiệm mua sắm gọn gàng, minh bạch và hỗ trợ nhanh.
+        </p>
+
+        <div class="badges">
+          <span class="badge">Cam kết rõ ràng</span>
+          <span class="badge">Tư vấn theo nhu cầu</span>
+          <span class="badge">Giao hàng nhanh</span>
+          <span class="badge">Đóng gói cẩn thận</span>
+        </div>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="trangchu.html">🛍️ Xem sản phẩm</a>
+          <a class="btn btn-ghost" href="lienhe.html">☎️ Liên hệ tư vấn</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="line"><span class="key">Phong cách</span><span class="val">Pink & Clean</span></div>
+        <div class="line"><span class="key">Danh mục</span><span class="val">Makeup • Skincare</span></div>
+        <div class="line"><span class="key">Hỗ trợ</span><span class="val">Nhanh – Rõ – Đúng</span></div>
+        <div class="line"><span class="key">Mục tiêu</span><span class="val">Mua sắm dễ dàng</span></div>
+        <p style="margin:8px 0 0; color:#666; font-size:13px; line-height:1.6;">
+          Em có thể sửa thông tin này thành địa chỉ shop, số điện thoại, giờ làm việc…
+        </p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>🎯 Sứ mệnh</h3>
+        <p>
+          Mang đến trải nghiệm mua mỹ phẩm dễ dàng, thông tin minh bạch, tư vấn đúng nhu cầu
+          và giúp bạn tự tin hơn mỗi ngày.
+        </p>
+      </div>
+      <div class="card">
+        <h3>💎 Giá trị</h3>
+        <p>
+          Minh bạch – Tận tâm – Nhanh chóng. Chúng tôi tập trung vào chất lượng tư vấn,
+          đóng gói kỹ và hỗ trợ sau mua.
+        </p>
+      </div>
+      <div class="card">
+        <h3>🤝 Cam kết</h3>
+        <p>
+          Luôn ưu tiên trải nghiệm khách hàng: đổi/trả theo chính sách, hỗ trợ kiểm tra đơn
+          và hướng dẫn sử dụng sản phẩm.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>✅ Những điều PHƯƠNG THƯ BEAUTY luôn giữ</h3>
+      <ul class="list">
+        <li>Thông tin sản phẩm rõ ràng: giá, dung tích, công dụng, hướng dẫn sử dụng.</li>
+        <li>Tư vấn theo da – theo nhu cầu: tiết kiệm thời gian chọn sản phẩm.</li>
+        <li>Đóng gói cẩn thận, hạn chế móp méo và rủi ro khi vận chuyển.</li>
+        <li>Hỗ trợ nhanh khi có vấn đề về đơn hàng hoặc cần đổi sản phẩm theo chính sách.</li>
+      </ul>
+    </section>
+
+    <section class="timeline">
+      <div class="step">
+        <div class="title">1) Chọn sản phẩm</div>
+        <p class="desc">Duyệt danh mục trên <b>trangchu.html</b>, xem giá và thêm vào giỏ hàng.</p>
+      </div>
+      <div class="step">
+        <div class="title">2) Xác nhận đơn</div>
+        <p class="desc">Kiểm tra số lượng, tổng tiền và gửi thông tin nhận hàng (hoặc liên hệ shop để chốt).</p>
+      </div>
+      <div class="step">
+        <div class="title">3) Đóng gói – giao hàng</div>
+        <p class="desc">Shop chuẩn bị đơn, đóng gói an toàn và bàn giao vận chuyển sớm nhất.</p>
+      </div>
+      <div class="step">
+        <div class="title">4) Hỗ trợ sau mua</div>
+        <p class="desc">Hướng dẫn sử dụng, tư vấn kết hợp sản phẩm và hỗ trợ theo chính sách đổi/trả.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>📍 Thông tin liên hệ</h3>
+      <p style="margin-bottom:8px;">
+        <b>Địa chỉ:</b> (Em điền địa chỉ shop vào đây)<br/>
+        <b>Hotline/Zalo:</b> (Em điền số vào đây)<br/>
+        <b>Giờ làm việc:</b> 08:00 – 21:00 (hoặc tùy chỉnh)
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="lienhe.html">Nhắn shop ngay</a>
+        <a class="btn btn-ghost" href="trangchu.html">Quay lại Trang chủ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Pink Beauty Shop – Mỹ phẩm chính hãng
+  </footer>
+
+  <script>
+    // Menu toggle (no jQuery)
+    const openBtn = document.getElementById("openBtn");
+    const sideMenu = document.getElementById("sideMenu");
+    const overlay = document.getElementById("overlay");
+
+    function toggleMenu(force){
+      const willOpen = typeof force === "boolean" ? force : !sideMenu.classList.contains("open");
+      sideMenu.classList.toggle("open", willOpen);
+      overlay.classList.toggle("show", willOpen);
+    }
+
+    openBtn.addEventListener("click", () => toggleMenu());
+    overlay.addEventListener("click", () => toggleMenu(false));
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") toggleMenu(false);
+    });
+  </script>
+</body>
+</html>
